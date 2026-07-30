@@ -1,4 +1,4 @@
-from services.docling_service import DoclingService
+from services.pdf_service import PDFService
 
-def get_docling_service():
-    return DoclingService()
+def get_pdf_service():
+    return PDFService()

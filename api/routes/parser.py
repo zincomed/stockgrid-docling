@@ -3,15 +3,15 @@ import tempfile
 
 from fastapi import APIRouter, Depends, File, UploadFile
 
-from services.docling_service import DoclingService
-from dependencies.services import get_docling_service
+from services.pdf_service import PDFService
+from dependencies.services import get_pdf_service
 
 router = APIRouter()
 
 @router.post("/parse")
 async def parse(
     file: UploadFile = File(...),
-    service: DoclingService = Depends(get_docling_service)
+    service: PDFService = Depends(get_pdf_service)
 ):
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
         tmp.write(await file.read())
